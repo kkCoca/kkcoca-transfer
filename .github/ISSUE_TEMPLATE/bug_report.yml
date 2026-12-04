@@ -1,0 +1,46 @@
+name: Bug report
+description: Report reproducible incorrect framework behavior
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, customer data, internal addresses, or vulnerability details. Use the private security channel for security reports.
+  - type: input
+    id: version
+    attributes:
+      label: KKCoca Transfer version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the observed behavior and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include neutral definitions, requests, configuration, and steps needed to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: JDK, Spring Boot, database and JDBC driver versions, operating system, and relevant Engine configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Add relevant stack traces or logs after removing sensitive information.

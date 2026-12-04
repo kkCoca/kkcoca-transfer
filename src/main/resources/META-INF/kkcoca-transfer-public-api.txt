@@ -1,0 +1,21 @@
+# KKCoca Transfer 0.x stable public API
+io.kkcoca.transfer.TransferEngine
+io.kkcoca.transfer.TransferInstance
+io.kkcoca.transfer.TransferRequest
+io.kkcoca.transfer.TransferScheduler
+io.kkcoca.transfer.EngineState
+io.kkcoca.transfer.WindowTaskStarter
+io.kkcoca.transfer.DispatchCompletionListener
+io.kkcoca.transfer.definition.TransferRecord
+io.kkcoca.transfer.definition.TransferObject
+io.kkcoca.transfer.definition.TransferObject$Filter
+io.kkcoca.transfer.definition.TransferObjectDefinition
+io.kkcoca.transfer.definition.TransferObjectRelation
+io.kkcoca.transfer.definition.TransferObjectFilter
+io.kkcoca.transfer.definition.TransferFilterOperator
+io.kkcoca.transfer.definition.CleanMode
+io.kkcoca.transfer.definition.TransferObjectRelation$ChildRelation
+io.kkcoca.transfer.definition.TransferObjectRelation$RecursiveRelation
+io.kkcoca.transfer.dto.TaskExecuteResult
+io.kkcoca.transfer.window.TimeWindow
+io.kkcoca.transfer.control.enums.TaskStatus

@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a capability aligned with the project charter
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Explain the root-object-driven transfer problem, not only the proposed API.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: Why it belongs in KKCoca Transfer
+      description: Explain why this is framework-level rather than host business logic, general ETL, table synchronization, or CDC.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: risks
+    attributes:
+      label: Compatibility and recovery risks
+      description: Consider API compatibility, state recovery, Cleaner safety, database behavior, and migration.

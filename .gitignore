@@ -1,0 +1,15 @@
+/target/
+/src/it/*/target/
+*.log
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+# KKCoca Transfer 0.x Spring Boot extension contract
+# kind|type|scope|rule
+aggregate|io.kkcoca.transfer.TransferInstance|business-definition|All application TransferInstance beans are collected by key; duplicate keys fail startup.
+replace|io.kkcoca.transfer.TransferEngine|public-facade|A user bean replaces only the default facade; the internal execution chain remains auto-configured.
+replace-whole|io.kkcoca.transfer.task.TaskEngine|engine|A user TaskEngine makes the root auto-configuration back off; the user owns the complete engine chain.
+replace|io.kkcoca.transfer.database.connection.DatabaseConnectionManager|advanced-database|A user manager replaces ExternalDataSourceConnectionManager; external-data-source startup initialization is no longer auto-configured.
+replace|io.kkcoca.transfer.database.bootstrap.standard.TargetDatabaseInitializer|advanced-database|A user initializer replaces the default target initializer and owns target preparation semantics.
+replace-by-name|org.springframework.jdbc.core.JdbcTemplate|database-infrastructure|sourceJdbcTemplate and targetJdbcTemplate may be supplied by name; both names are required by the default chain.
+replace-by-name|org.springframework.transaction.PlatformTransactionManager|database-infrastructure|sourceTransactionManager and targetTransactionManager may be supplied by name; both names are required by the default chain.
+aggregate|io.kkcoca.transfer.database.tuning.source.SourceDatabaseTuningStrategy|advanced-database|All matching strategies are applied in Spring order; runtime strategy failures are downgraded by SourceDatabaseTuning.
+aggregate|io.kkcoca.transfer.database.event.DatabaseEnvironmentChangedListener|advanced-database|All listeners are invoked synchronously in Spring order; a listener failure blocks the environment change.
+internal|io.kkcoca.transfer.stage.sync.SyncReader|execution-stage|Default implementation only; no replacement or decoration contract in 0.x.
+internal|io.kkcoca.transfer.stage.sync.SyncWriter|execution-stage|Default implementation only; no replacement or decoration contract in 0.x.
+internal|io.kkcoca.transfer.stage.clean.ObjectCleaner|execution-stage|Default implementation only; no replacement or decoration contract in 0.x.
+internal|io.kkcoca.transfer.stage.verify.Verifier|execution-stage|DefaultVerifier remains framework-owned; no replacement or decoration contract in 0.x.
+internal|io.kkcoca.transfer.task.BatchExecutor|execution-stage|Framework-owned batch execution and recovery coordinator.
+internal|io.kkcoca.transfer.control.service.ControlService|control-ledger|Framework-owned Task/Batch/Item ledger boundary.

@@ -1,0 +1,4 @@
+io.kkcoca.transfer.database.bootstrap.liquibase.KingbaseDatabase
+io.kkcoca.transfer.database.bootstrap.liquibase.DmDatabase
+io.kkcoca.transfer.database.bootstrap.liquibase.OscarDatabase
+io.kkcoca.transfer.database.bootstrap.liquibase.GbaseDatabase

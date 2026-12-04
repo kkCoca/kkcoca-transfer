@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.18</version>
+        <relativePath/>
+    </parent>
+    <groupId>io.github.kkcoca</groupId>
+    <artifactId>kkcoca-transfer</artifactId>
+    <version>1.0.2</version>
+    <packaging>jar</packaging>
+    <name>KKCoca Transfer</name>
+    <description>Embeddable Spring Boot framework for root-object-driven transfer of related data</description>
+    <url>https://github.com/kkcoca/kkcoca-transfer</url>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>The KKCoca Transfer Authors</name>
+            <url>https://github.com/kkcoca/kkcoca-transfer</url>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/kkcoca/kkcoca-transfer.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/kkcoca/kkcoca-transfer.git</developerConnection>
+        <url>https://github.com/kkcoca/kkcoca-transfer</url>
+    </scm>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>1.8</java.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+            <version>4.27.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.42.0.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.4.1</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-consistency</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <banDuplicatePomDependencyVersions/>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version>
+                <configuration>
+                    <excludes>
+                        <exclude>**/*IT.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>coverage-report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>                    <execution>
+                        <id>coverage-check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>INSTRUCTION</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.70</minimum>
+                                        </limit>
+                                        <limit>
+                                            <counter>BRANCH</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.50</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.3</version>
+                <configuration>
+                    <doclint>none</doclint>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <failOnError>true</failOnError>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>include-project-license</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <mkdir dir="${project.build.outputDirectory}/META-INF"/>
+                                <copy file="${project.basedir}/LICENSE"
+                                      tofile="${project.build.outputDirectory}/META-INF/LICENSE"/>
+                                <copy file="${project.basedir}/NOTICE"
+                                      tofile="${project.build.outputDirectory}/META-INF/NOTICE"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>audit-engine-jar</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="engine.jar.audit.dir"
+                                          value="${project.build.directory}/engine-jar-audit"/>
+                                <delete dir="${engine.jar.audit.dir}"/>
+                                <mkdir dir="${engine.jar.audit.dir}"/>
+                                <unzip src="${project.build.directory}/${project.build.finalName}.jar"
+                                       dest="${engine.jar.audit.dir}"/>
+
+                                <available file="${engine.jar.audit.dir}/META-INF/spring.factories"
+                                           property="engine.jar.has.spring.factories"/>
+                                <available file="${engine.jar.audit.dir}/META-INF/services/liquibase.database.Database"
+                                           property="engine.jar.has.liquibase.service"/>
+                                <available file="${engine.jar.audit.dir}/META-INF/LICENSE"
+                                           property="engine.jar.has.license"/>
+                                <available file="${engine.jar.audit.dir}/META-INF/NOTICE"
+                                           property="engine.jar.has.notice"/>
+                                <fail unless="engine.jar.has.spring.factories"
+                                      message="Engine JAR 缺少 META-INF/spring.factories"/>
+                                <fail unless="engine.jar.has.liquibase.service"
+                                      message="Engine JAR 缺少 Liquibase Database SPI 描述文件"/>
+                                <fail unless="engine.jar.has.license"
+                                      message="Engine JAR 缺少 META-INF/LICENSE"/>
+                                <fail unless="engine.jar.has.notice"
+                                      message="Engine JAR 缺少 META-INF/NOTICE"/>
+
+                                <resourcecount property="engine.jar.control.sql.count">
+                                    <fileset dir="${engine.jar.audit.dir}">
+                                        <include name="sql/control/*.sql"/>
+                                    </fileset>
+                                </resourcecount>
+                                <resourcecount property="engine.jar.nested.jar.count">
+                                    <fileset dir="${engine.jar.audit.dir}">
+                                        <include name="**/*.jar"/>
+                                    </fileset>
+                                </resourcecount>
+                                <resourcecount property="engine.jar.forbidden.path.count">
+                                    <fileset dir="${engine.jar.audit.dir}">
+                                        <include name="com/**"/>
+                                        <include name="sql/init/**"/>
+                                        <include name="sql/upgrade/**"/>
+                                    </fileset>
+                                </resourcecount>
+
+                                <fail message="Engine JAR 控制表脚本数量必须为 9，当前：${engine.jar.control.sql.count}">
+                                    <condition>
+                                        <not>
+                                            <equals arg1="${engine.jar.control.sql.count}" arg2="9"/>
+                                        </not>
+                                    </condition>
+                                </fail>
+                                <fail message="Engine JAR 禁止嵌入任何 JDBC 或其他 JAR，当前：${engine.jar.nested.jar.count}">
+                                    <condition>
+                                        <not>
+                                            <equals arg1="${engine.jar.nested.jar.count}" arg2="0"/>
+                                        </not>
+                                    </condition>
+                                </fail>
+                                <fail message="Engine JAR 包含产品路径，当前：${engine.jar.forbidden.path.count}">
+                                    <condition>
+                                        <not>
+                                            <equals arg1="${engine.jar.forbidden.path.count}" arg2="0"/>
+                                        </not>
+                                    </condition>
+                                </fail>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-invoker-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <projectsDirectory>${project.basedir}/src/it</projectsDirectory>
+                    <cloneProjectsTo>${project.build.directory}/invoker-projects</cloneProjectsTo>
+                    <localRepositoryPath>${project.build.directory}/invoker-repository</localRepositoryPath>
+                    <reportsDirectory>${project.build.directory}/invoker-reports</reportsDirectory>
+                    <goals>
+                        <goal>test</goal>
+                    </goals>
+                    <properties>
+                        <transfer.version>${project.version}</transfer.version>
+                    </properties>
+                    <streamLogsOnFailures>true</streamLogsOnFailures>
+                    <writeJunitReport>true</writeJunitReport>
+                    <failIfNoProjects>true</failIfNoProjects>
+                    <timeoutInSeconds>120</timeoutInSeconds>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>install-public-consumer-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>install</goal>
+                        </goals>
+                        <configuration>
+                            <scope>test</scope>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>verify-public-consumer</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

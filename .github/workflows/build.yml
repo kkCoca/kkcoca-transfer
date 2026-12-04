@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Audit public content
+        shell: pwsh
+        run: ./scripts/Test-PublicContent.ps1 -Root .
+
+      - name: Audit Markdown links
+        shell: pwsh
+        run: ./scripts/Test-MarkdownLinks.ps1 -Root .
+
+      - name: Verify
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Audit release artifacts
+        shell: pwsh
+        run: ./scripts/Test-ReleaseArtifacts.ps1 -Root .
+
+      - name: Audit tagged release metadata
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.ref }}
+        run: ./scripts/Test-ReleaseMetadata.ps1 -Root . -Tag $env:RELEASE_TAG
