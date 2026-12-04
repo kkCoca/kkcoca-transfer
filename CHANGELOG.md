@@ -15,6 +15,7 @@ No unreleased changes.
 - NOTICE file; copyright attributed to The KKCoca Transfer Authors and bundled into the JAR as `META-INF/NOTICE`.
 - Maven POM metadata (`url`, `scm`, `developers`) for the public repository.
 - Structural test for the history-order transfer definition example.
+- `release` Maven profile (GPG signing + Sonatype Central publishing plugin) and a tag-triggered release workflow for Maven Central publishing.
 
 ### Changed
 
