@@ -105,7 +105,7 @@ $findings = New-Object System.Collections.Generic.List[object]
 # The scanner contains the forbidden signatures by definition. The internal-only publication
 # metadata is not exported. No source, public test, public document, or configuration is exempt.
 $files = @(
-    Get-ChildItem -LiteralPath $resolvedRoot -Recurse -File |
+    Get-ChildItem -LiteralPath $resolvedRoot -Recurse -File -Force |
         Where-Object {
             $relativePath = $_.FullName.Substring($resolvedRoot.Length).TrimStart('\', '/').Replace('\', '/')
             $extension = [System.IO.Path]::GetExtension($_.Name)

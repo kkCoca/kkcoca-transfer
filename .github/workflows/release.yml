@@ -20,16 +20,29 @@ jobs:
         shell: pwsh
         run: ./scripts/Test-ReleaseMetadata.ps1 -Tag ${{ github.ref }}
 
-      - name: Set up JDK 8 with Central credentials and GPG key
+      - name: Set up JDK 8 with GPG key
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 8
-          server-id: central
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: GPG_PASSPHRASE
+
+      - name: Configure Maven Central credentials
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.m2"
+          cat > "$HOME/.m2/settings.xml" <<'SETTINGS'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+            <servers>
+              <server>
+                <id>central</id>
+                <username>${env.CENTRAL_USERNAME}</username>
+                <password>${env.CENTRAL_PASSWORD}</password>
+              </server>
+            </servers>
+          </settings>
+          SETTINGS
 
       - name: Build, sign and upload to Maven Central
         env:
